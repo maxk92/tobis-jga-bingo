@@ -45,12 +45,17 @@ CSS = """
     -webkit-box-orient: vertical !important;
 }
 
-/* Login-Raster */
-.login-btn button {
+/* Login: Sonderspieler-Kachel – gleiche Höhe wie 2er-Raster-Buttons */
+[data-testid="stMarkdown"]:has(.special-player-marker) + [data-testid="stButton"] button,
+.element-container:has(.special-player-marker) + .element-container button {
+    border: 3px solid #FFD700 !important;
+    box-shadow: 0 0 12px rgba(255, 215, 0, 0.5) !important;
+    font-size: 1.15rem !important;
+    font-weight: 700 !important;
     width: 100% !important;
-    font-size: clamp(0.75rem, 4vw, 1rem) !important;
-    padding: 0.6rem 0.25rem !important;
-    border-radius: 8px !important;
+    /* Höhe ≈ aspect-ratio 1:1 einer halben Spaltenbreite */
+    min-height: calc((min(100vw, 480px) - 2rem) / 2) !important;
+    white-space: normal !important;
 }
 
 /* Modal-Titel */
@@ -157,32 +162,40 @@ def _toggle_field(idx: int, new_state: bool):
         st.session_state.announced_lines.update(new_wins)
 
 
+def _do_login(name: str):
+    player_data = sheets.load_player(name)
+    if player_data is None:
+        st.error("Spieler nicht gefunden. Bitte App neu starten.")
+        st.stop()
+    st.session_state.player_name = name
+    st.session_state.fields = player_data["fields"]
+    st.session_state.checked = player_data["checked"]
+    st.session_state.announced_lines = set(logic.check_wins(player_data["checked"]))
+    st.session_state.pending_toasts = []
+    st.session_state.pending_full_bingo = False
+    st.rerun()
+
+
 def _show_login():
-    alle_spieler, _, _, _ = _load_data()
+    alle_spieler, sonderspieler, _, _ = _load_data()
+    normale_spieler = [s for s in alle_spieler if s != sonderspieler]
 
     st.title("🎱 Bingo")
     st.subheader("Wähle deinen Namen")
 
-    rows = [alle_spieler[i : i + 2] for i in range(0, len(alle_spieler), 2)]
+    # Sonderspieler: volle Breite, goldener Rand, Kronen
+    st.markdown('<span class="special-player-marker"></span>', unsafe_allow_html=True)
+    if st.button(f"👑 {sonderspieler} 👑", key=f"login_{sonderspieler}", use_container_width=True):
+        _do_login(sonderspieler)
 
+    # Normalspieler: 2er-Raster
+    rows = [normale_spieler[i : i + 2] for i in range(0, len(normale_spieler), 2)]
     for row_names in rows:
         cols = st.columns(2)
         for col, name in zip(cols, row_names):
             with col:
-                st.markdown('<div class="login-btn">', unsafe_allow_html=True)
                 if st.button(name, key=f"login_{name}", use_container_width=True):
-                    player_data = sheets.load_player(name)
-                    if player_data is None:
-                        st.error("Spieler nicht gefunden. Bitte App neu starten.")
-                        st.stop()
-                    st.session_state.player_name = name
-                    st.session_state.fields = player_data["fields"]
-                    st.session_state.checked = player_data["checked"]
-                    st.session_state.announced_lines = set(logic.check_wins(player_data["checked"]))
-                    st.session_state.pending_toasts = []
-                    st.session_state.pending_full_bingo = False
-                    st.rerun()
-                st.markdown("</div>", unsafe_allow_html=True)
+                    _do_login(name)
 
 
 def _show_game():

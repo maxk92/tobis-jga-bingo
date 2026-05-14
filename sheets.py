@@ -18,9 +18,9 @@ FELDER_HEADER = ["Feld", "abgestrichen"]
 
 @st.cache_resource
 def _get_worksheets():
-    creds = Credentials.from_service_account_info(
-        dict(st.secrets["gcp_service_account"]), scopes=SCOPES
-    )
+    info = dict(st.secrets["gcp_service_account"])
+    info["private_key"] = info["private_key"].replace("\\n", "\n")
+    creds = Credentials.from_service_account_info(info, scopes=SCOPES)
     client = gspread.authorize(creds)
     spreadsheet = client.open_by_key(st.secrets["sheets"]["spreadsheet_id"])
 
