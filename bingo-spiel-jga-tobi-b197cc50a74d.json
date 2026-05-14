@@ -1,0 +1,13 @@
+{
+  "type": "service_account",
+  "project_id": "bingo-spiel-jga-tobi",
+  "private_key_id": "b197cc50a74d7d6be19585e7d5981e3fb3852cec",
+  "private_key": "-----BEGIN PRIVATE KEY-----\nMIIEvAIBADANBgkqhkiG9w0BAQEFAASCBKYwggSiAgEAAoIBAQDNpM9ROPgavOkh\nTre5soRzlfDwW5ZcpIEdLg/S5KLrwIYHQhsGhLGVOkyMCayigo7PV8+q0zvhuYO3\nAuWyi74yE9l5OZ4DDNpKpIOuSzVNjjPze8iX3IGH62dbGrBf1GNi0Fa5Qy3TJEXx\ny5jhugkPbLJ2Wr2pDYElwr3ESO2JNPHodGRGS08zqW/kIalNl58udlj2MSuRm4U6\ngcil7LGExzmoWv+t2ANoqPZ5UhH3YbQpqp9/cF3ZNmN5qrmFUwrADbplqBTThOI4\ngfXzGF2qJXQmlW7mVd79SLNY7orG+3uGq0d39pQS/iyAuLavL45cCPkjJXkeEOq/\nvx2AIrHJAgMBAAECggEADlQyB+hOzVolamc4QQ2x0fX8LFtNXlYuEvDvNFQvD/tB\nu4a9KFadoxbFV6qi503ukn79XttKHF/XUCy5AZhgH9AnQp2jp3XBThspe78Mz0Md\n1pTk9MPuGKDr+jqhWIQNisiWimEmc8RexUrY872JPRRnWPzYo0toGM/5dhBY0MsK\nH525OhFEZu2gF6YTWvsFZaLvgJWoLcbTJorLl/bvm28Ewc0BNqgVG7N2I901QjS0\nqUyuAtljk7E0lXOKzaIB0wq6WfGjqYiUOgPm2v9jvyPmxXISbWT7BiBTpP99iea9\nckyuj69DnPmVml6GLkp3cFCcM/nU2y60cZ5NsA54uwKBgQDwXt8eMNV56A6dctEg\nVIr+A3R+WpVi1mYJQTZu9IXzaPEjyF0ama+X3Fb6A8twEvoeNNJaQ4tQse8wlfqe\n0bgSsJwvhxUKlYf+Ea2yqzfweFwxKMzooVfJniuisVMzkg14zUGpYuQFLn1i9zNE\nMUW1dEvZ/vLAq/M/JNNi4mVpGwKBgQDbA+M04o7II2E/Lzzp5fCM1lZbdi3kEIEy\nrqckR+TYt3slDKhC/7w8lOTC5RERF8k4860rqzVVhd1B0hscAlpVbR4aO//nR11M\n843/kL3S1JPQIc+YYP/3UTDeA5D+1WMZ9Ye60h465pD00YYW0LwIdOyalOfcdrzK\ncsSGizsC6wKBgB0ab4tZQE+tUC+yGi3+7oFI687sqs+3w8z1D2EpzBonp6K8fMFe\nwErzy7gjw3sDYTNNE/cH3JNdp+dLEXgvTkk9BvweL+cDKd8SRuSuJGzCNe9h0EWO\nW3G26/Ob4sYItgbdW0jmB1O1SEs2QQfNq3IH7bMsUjoP17jafZmobbznAoGAR5v5\nyezZqm6G+VXEoOVhxWq/SaBWWN9cnumkFKS9Gm7DgNWmnmFndpdoRKEI94HDdS+X\nS1PrWE8wjLjZzEqopo3K7eD4RvJ6exKXNxxoNGr0+XRUoAn3JzIQvEaGPgwfHvm8\nq0TQRYnlk2Z+ZS9Si6FPSyuss9TO3ZKw1xzm6okCgYAsZ/J8um2bCIaCR35Zlyi/\nbEuHWBGBTep0A1BdeGWcbljaKy5sVSkxz869NDKEJWZVho3NWQUSkLZ0NFc5jYOm\nb3cy2+VnOqqjVU7+E7GRnI7aHnn7YY/0i3BYr1OJoByJ12DVpSPM6VtEFoDWjvHP\nQC/0W2nmH5rdiUP2wI6knA==\n-----END PRIVATE KEY-----\n",
+  "client_email": "bingo-app@bingo-spiel-jga-tobi.iam.gserviceaccount.com",
+  "client_id": "112929537829025247473",
+  "auth_uri": "https://accounts.google.com/o/oauth2/auth",
+  "token_uri": "https://oauth2.googleapis.com/token",
+  "auth_provider_x509_cert_url": "https://www.googleapis.com/oauth2/v1/certs",
+  "client_x509_cert_url": "https://www.googleapis.com/robot/v1/metadata/x509/bingo-app%40bingo-spiel-jga-tobi.iam.gserviceaccount.com",
+  "universe_domain": "googleapis.com"
+}
