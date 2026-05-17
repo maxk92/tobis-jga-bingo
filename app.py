@@ -26,7 +26,16 @@ CSS = """
     max-width: 480px;
 }
 
-/* Bingo-Gitter: alle Felder gleich groß und quadratisch */
+/* Login-Raster: Spalten nie umbrechen */
+[data-testid="stHorizontalBlock"] {
+    flex-wrap: nowrap !important;
+}
+[data-testid="stColumn"] {
+    flex: 1 1 0 !important;
+    min-width: 0 !important;
+}
+
+/* Login-Buttons: quadratisch */
 [data-testid="stColumn"] [data-testid="stButton"] {
     width: 100% !important;
 }
