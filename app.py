@@ -110,7 +110,7 @@ def _initialize_players() -> None:
     sheets.initialize_felder_sheet(normal_fields + special_fields)
 
 
-@st.dialog("Felddetail")
+@st.dialog(" ")
 def _field_modal(idx: int):
     field_text = st.session_state.fields[idx]
     is_checked = st.session_state.checked[idx]
@@ -142,10 +142,6 @@ def _field_modal(idx: int):
                     st.session_state.confirm_uncheck = False
                     st.rerun()
 
-    st.divider()
-    if st.button("Schließen", use_container_width=True):
-        st.session_state.pop("confirm_uncheck", None)
-        st.rerun()
 
 
 def _toggle_field(idx: int, new_state: bool):
@@ -182,6 +178,7 @@ def _do_login(name: str):
     st.session_state.announced_lines = set(logic.check_wins(player_data["checked"]))
     st.session_state.pending_toasts = []
     st.session_state.pending_full_bingo = False
+    st.query_params["player"] = name
     st.rerun()
 
 
@@ -230,6 +227,7 @@ def _show_game():
             for key in ["player_name", "fields", "checked", "announced_lines",
                         "pending_toasts", "pending_full_bingo", "confirm_uncheck"]:
                 st.session_state.pop(key, None)
+            st.query_params.clear()
             st.rerun()
 
     checked_count = sum(checked)
@@ -272,6 +270,11 @@ def main():
             except Exception as e:
                 st.error(f"Verbindungsfehler: {e}\n\nBitte Seite neu laden.")
                 st.stop()
+
+    if st.session_state.player_name is None:
+        saved = st.query_params.get("player")
+        if saved:
+            _do_login(saved)
 
     if st.session_state.player_name is None:
         _show_login()
