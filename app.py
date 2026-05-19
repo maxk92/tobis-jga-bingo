@@ -1,4 +1,6 @@
 import csv
+import hashlib
+import hmac
 import pathlib
 import streamlit as st
 
@@ -76,6 +78,22 @@ CSS = """
 }
 </style>
 """
+
+
+def _check_password(name: str, pw: str) -> bool:
+    stored = st.secrets.get("passwords", {}).get(name)
+    if stored is None:
+        return False
+    return hmac.compare_digest(stored.strip(), pw.strip())
+
+
+def _make_token(name: str) -> str:
+    secret = st.secrets.get("auth", {}).get("secret", "fallback-secret")
+    return hmac.new(secret.encode(), name.encode(), hashlib.sha256).hexdigest()
+
+
+def _verify_token(name: str, token: str) -> bool:
+    return hmac.compare_digest(_make_token(name), token)
 
 
 def _load_lines(path: pathlib.Path) -> list[str]:
@@ -182,6 +200,30 @@ def _do_login(name: str):
     st.rerun()
 
 
+@st.dialog("Anmelden")
+def _password_dialog(name: str):
+    st.write(f"Passwort für **{name}**")
+    pw = st.text_input("Passwort", type="password", key="pw_input")
+    remember = st.checkbox("Angemeldet bleiben", value=True)
+
+    col1, col2 = st.columns(2)
+    with col1:
+        if st.button("Anmelden", type="primary", use_container_width=True):
+            if _check_password(name, pw):
+                if remember:
+                    st.query_params["token"] = _make_token(name)
+                elif "token" in st.query_params:
+                    del st.query_params["token"]
+                st.session_state.pop("pending_login", None)
+                _do_login(name)
+            else:
+                st.error("Falsches Passwort.")
+    with col2:
+        if st.button("Abbrechen", use_container_width=True):
+            st.session_state.pop("pending_login", None)
+            st.rerun()
+
+
 def _show_login():
     alle_spieler, sonderspieler, _, _ = _load_data()
     normale_spieler = [s for s in alle_spieler if s != sonderspieler]
@@ -192,7 +234,8 @@ def _show_login():
     # Sonderspieler: volle Breite, goldener Rand, Kronen
     st.markdown('<span class="special-player-marker"></span>', unsafe_allow_html=True)
     if st.button(f"👑 {sonderspieler} 👑", key=f"login_{sonderspieler}", use_container_width=True):
-        _do_login(sonderspieler)
+        st.session_state.pending_login = sonderspieler
+        st.rerun()
 
     # Normalspieler: 2er-Raster
     rows = [normale_spieler[i : i + 2] for i in range(0, len(normale_spieler), 2)]
@@ -201,7 +244,8 @@ def _show_login():
         for col, name in zip(cols, row_names):
             with col:
                 if st.button(name, key=f"login_{name}", use_container_width=True):
-                    _do_login(name)
+                    st.session_state.pending_login = name
+                    st.rerun()
 
 
 def _show_game():
@@ -272,12 +316,17 @@ def main():
                 st.stop()
 
     if st.session_state.player_name is None:
-        saved = st.query_params.get("player")
-        if saved:
-            _do_login(saved)
+        saved_player = st.query_params.get("player")
+        saved_token = st.query_params.get("token")
+        if saved_player and saved_token and _verify_token(saved_player, saved_token):
+            _do_login(saved_player)
+        elif saved_player and "pending_login" not in st.session_state:
+            st.session_state.pending_login = saved_player
 
     if st.session_state.player_name is None:
         _show_login()
+        if st.session_state.get("pending_login"):
+            _password_dialog(st.session_state.pending_login)
     else:
         _show_game()
 
