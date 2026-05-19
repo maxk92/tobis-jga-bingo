@@ -200,6 +200,24 @@ def _do_login(name: str):
     st.rerun()
 
 
+@st.dialog("Spiel zurücksetzen")
+def _reset_dialog():
+    pw = st.text_input("Admin-Passwort", type="password", key="reset_pw_input")
+    col1, col2 = st.columns(2)
+    with col1:
+        if st.button("Zurücksetzen", type="primary", use_container_width=True):
+            if _check_password("Mac", pw):
+                with st.spinner("Wird zurückgesetzt …"):
+                    sheets.reset_all_progress()
+                st.session_state.players_initialized = False
+                st.rerun()
+            else:
+                st.error("Falsches Passwort.")
+    with col2:
+        if st.button("Abbrechen", use_container_width=True):
+            st.rerun()
+
+
 @st.dialog("Anmelden")
 def _password_dialog(name: str):
     st.write(f"Passwort für **{name}**")
@@ -246,6 +264,11 @@ def _show_login():
                 if st.button(name, key=f"login_{name}", use_container_width=True):
                     st.session_state.pending_login = name
                     st.rerun()
+
+    st.divider()
+    if st.button("🔄 Spiel zurücksetzen", use_container_width=True):
+        st.session_state.show_reset_dialog = True
+        st.rerun()
 
 
 def _show_game():
@@ -327,6 +350,8 @@ def main():
         _show_login()
         if st.session_state.get("pending_login"):
             _password_dialog(st.session_state.pending_login)
+        elif st.session_state.pop("show_reset_dialog", False):
+            _reset_dialog()
     else:
         _show_game()
 

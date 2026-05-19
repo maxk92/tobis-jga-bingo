@@ -116,6 +116,29 @@ def mark_field_checked_globally(field_text: str) -> None:
             return
 
 
+def reset_all_progress() -> None:
+    ws_bingo = get_worksheet()
+    ws_felder = get_felder_worksheet()
+
+    records = ws_bingo.get_all_records()
+    updates = []
+    for i, row in enumerate(records):
+        sheet_row = i + 2
+        updates.append({"range": f"C{sheet_row}", "values": [[0]]})
+        for j in range(9):
+            col = _col_letter(BINGO_HEADER.index(f"c{j}") + 1)
+            updates.append({"range": f"{col}{sheet_row}", "values": [["0"]]})
+    if updates:
+        ws_bingo.batch_update(updates)
+
+    felder_values = ws_felder.get_all_values()
+    if len(felder_values) > 1:
+        ws_felder.batch_update([{
+            "range": f"B2:B{len(felder_values)}",
+            "values": [[""] for _ in range(len(felder_values) - 1)],
+        }])
+
+
 def _col_letter(n: int) -> str:
     result = ""
     while n > 0:
